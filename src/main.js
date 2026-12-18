@@ -313,16 +313,31 @@ const pub = (p, i) => `
   </article>
 `;
 
+// Initials shown when a team member has no photo yet
+const initials = (name = "") =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+const photoOrInitials = (p, lazy = true) =>
+  p.photo
+    ? `<img
+        src="${esc(asset(p.photo))}"
+        alt="${esc(p.name || "")}"
+        ${lazy ? 'loading="lazy"' : ""}
+      >`
+    : `<span class="photo-initials" aria-hidden="true">${esc(initials(p.name))}</span>`;
+
 // Team member format
 const person = (p) => `
   <article class="person">
 
     <div class="person-photo">
-      <img
-        src="${esc(asset(p.photo || "images/person-placeholder.jpg"))}"
-        alt="${esc(p.name || "")}"
-        loading="lazy"
-      >
+      ${photoOrInitials(p)}
     </div>
 
     <h3>${esc(p.name || "")}</h3>
@@ -573,14 +588,27 @@ const pages = {
           Integrated solutions for resilient infrastructure.
         </h2>
 
-        <p class="lead">
-          INSpIRE Lab brings together ideas, people and engineering
-          to address complex challenges in geotechnical and
-          underground infrastructure. Based at IIT (ISM) Dhanbad,
-          our research connects fundamental understanding with
-          practical solutions for safer, smarter and more
-          resilient infrastructure.
-        </p>
+        <div>
+
+          <p class="lead">
+            We combine analytical methods, advanced numerical
+            modelling and data-driven techniques to understand how
+            soils and underground structures respond to seismic,
+            environmental and operational loading, and turn that
+            understanding into practical tools for design.
+          </p>
+
+          <p>Our current research themes:</p>
+
+          <ul class="about-themes">
+            ${research.map((x) => `<li>${esc(x.title || "")}</li>`).join("")}
+          </ul>
+
+          <a class="under" href="${BASE}research.html">
+            Explore our research ↗
+          </a>
+
+        </div>
 
       </div>
 
@@ -680,10 +708,7 @@ people: () => {
     <article class="lead-profile">
 
       <div class="lead-photo">
-        <img
-          src="${esc(asset(p.photo || "images/person-placeholder.jpg"))}"
-          alt="${esc(p.name || "")}"
-        >
+        ${photoOrInitials(p, false)}
       </div>
 
       <div class="lead-details">

@@ -922,6 +922,26 @@ footer {
   background: #e4e9e3;
 }
 
+.person-photo .photo-initials,
+.lead-photo .photo-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: Manrope, "DM Sans", sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6b7c72;
+}
+
+.about-themes {
+  margin: 0 0 24px;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
 .lead-photo img {
   width: 100%;
   height: 100%;

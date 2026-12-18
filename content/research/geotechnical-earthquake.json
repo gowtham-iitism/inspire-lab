@@ -4,5 +4,17 @@
   "number": "04",
   "summary": "Soil–structure response under dynamic and seismic loading",
   "image": "images/earthquake.jpg",
-  "order": 4
+  "order": 4,
+  "overview": "Earthquakes impose time-varying accelerations on soil masses and the structures that interact with them. We develop pseudo-static and pseudo-dynamic methods that represent seismic loading more realistically, including the heterogeneity of wave propagation velocities with depth and harmonic excitation.\n\nThese methods are applied to earth pressures on retaining structures, the bearing capacity of foundations and the stability of underground openings. We have also compared pseudo-static and pseudo-dynamic approaches to clarify when the simpler method is adequate.",
+  "questions": [
+    "How should variation of wave velocity with depth be represented in seismic design methods?",
+    "When is a pseudo-static analysis adequate, and when is a pseudo-dynamic analysis needed?",
+    "How do seismic earth pressures develop in granular soils under harmonic excitation?"
+  ],
+  "relatedPublications": [
+    "publication-placeholder-3",
+    "publication-placeholder-5",
+    "publication-placeholder-6",
+    "publication-placeholder-1"
+  ]
 }

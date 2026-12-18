@@ -1,8 +1,14 @@
 {
-  "title": "Underground energy storage",
+  "title": "Underground Energy Storage",
   "slug": "underground-energy-storage",
   "number": "02",
   "summary": "Sustainable development through underground energy storage",
   "image": "images/UHS.jpg",
-  "order": 2
+  "order": 2,
+  "overview": "Storing energy underground, for example hydrogen or compressed air in caverns and porous formations, is an important part of the transition to low-carbon energy systems. These facilities raise geomechanical questions about the long-term stability and integrity of the surrounding ground.\n\nThis is a developing theme in the lab. We are interested in applying our experience with underground structures and numerical modelling to the stability of storage caverns and the response of the surrounding rock and soil to repeated injection and withdrawal.",
+  "questions": [
+    "How does the surrounding ground respond to repeated pressurisation of underground storage?",
+    "What conditions govern the long-term stability of storage caverns?"
+  ],
+  "relatedPublications": []
 }

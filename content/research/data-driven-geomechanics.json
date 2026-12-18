@@ -4,5 +4,11 @@
   "number": "06",
   "summary": "Data-enabled prediction, interpretation and engineering decisions",
   "image": "images/ML.jpg",
-  "order": 6
+  "order": 6,
+  "overview": "Advanced numerical analyses are accurate but computationally expensive, which limits their use in routine design and rapid assessment. Data-driven methods can learn from simulations and observations to give fast, reliable predictions.\n\nWe are developing data-driven approaches for predicting soil collapse and the stability of geotechnical structures, using results from numerical modelling to build predictive tools that support engineering decisions.",
+  "questions": [
+    "Can machine-learning models trained on numerical simulations reliably predict soil collapse?",
+    "How can data-driven predictions be made transparent and trustworthy for design?"
+  ],
+  "relatedPublications": []
 }

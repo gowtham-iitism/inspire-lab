@@ -220,7 +220,11 @@ const card = (x, i, fallback) => `
         ${esc(x.summary || x.bio || x.description || "")}
       </p>
 
-      ${x.url ? `
+      ${x.href ? `
+        <a class="under" href="${esc(x.href)}">
+          Read more
+        </a>
+      ` : x.url ? `
         <a
           class="under"
           href="${esc(x.url)}"
@@ -235,6 +239,116 @@ const card = (x, i, fallback) => `
 
   </article>
 `;
+
+// Research theme with a link to its detailed section
+const researchCard = (x, i) =>
+  card(
+    { ...x, href: `${BASE}research.html#${x.slug}` },
+    i,
+    "images/research-placeholder.jpg"
+  );
+
+// Split text with blank lines into paragraphs
+const paragraphs = (text = "") =>
+  String(text)
+    .split(/\n\s*\n/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .map((t) => `<p>${esc(t)}</p>`)
+    .join("");
+
+// "2026-01-16" -> "January 2026" (month and year only)
+const monthYear = (d = "") => {
+  const m = /^(\d{4})-(\d{2})/.exec(String(d));
+  if (!m) return "";
+  const months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+  ];
+  return `${months[Number(m[2]) - 1] || ""} ${m[1]}`.trim();
+};
+
+// News list item
+const newsItem = (x) => `
+  <article class="news-item">
+    <time datetime="${esc(x.date || "")}">${esc(monthYear(x.date))}</time>
+    <div>
+      <h3>${esc(x.title || "")}</h3>
+      <p>${esc(x.summary || "")}</p>
+      ${x.link ? `
+        <a class="under" href="${esc(x.link)}" target="_blank" rel="noopener">
+          Read the paper ↗
+        </a>
+      ` : ""}
+    </div>
+  </article>
+`;
+
+// Detailed research theme section (Research page)
+const researchDetail = (x, i) => {
+  const related = (x.relatedPublications || [])
+    .map((slug) => publications.find((p) => p.slug === slug))
+    .filter(Boolean)
+    .sort((a, b) => (b.year || 0) - (a.year || 0));
+
+  return `
+    <section
+      class="section theme-detail ${i % 2 ? "tinted" : ""}"
+      id="${esc(x.slug)}"
+    >
+      <div class="theme-grid">
+
+        <div class="theme-image">
+          <img
+            src="${esc(asset(x.image || "images/research-placeholder.jpg"))}"
+            alt="${esc(x.title || "")}"
+            loading="lazy"
+          >
+        </div>
+
+        <div class="theme-copy">
+
+          <span class="num">
+            ${esc(x.number || String(i + 1).padStart(2, "0"))}
+          </span>
+
+          <h2>${esc(x.title || "")}</h2>
+
+          <p class="theme-summary">${esc(x.summary || "")}</p>
+
+          ${paragraphs(x.overview)}
+
+          ${(x.questions || []).length ? `
+            <h3>Key questions</h3>
+            <ul class="theme-list">
+              ${x.questions.map((q) => `<li>${esc(q)}</li>`).join("")}
+            </ul>
+          ` : ""}
+
+          ${related.length ? `
+            <h3>Related publications</h3>
+            <ul class="theme-pubs">
+              ${related.map((p) => `
+                <li>
+                  ${p.doi ? `
+                    <a href="${esc(p.doi)}" target="_blank" rel="noopener">
+                      ${esc(p.title || "")}
+                    </a>
+                  ` : esc(p.title || "")}
+                  <span>
+                    ${esc(p.venue || "")}${p.year ? `, ${esc(p.year)}` : ""}
+                  </span>
+                </li>
+              `).join("")}
+            </ul>
+          ` : ""}
+
+        </div>
+
+      </div>
+    </section>
+  `;
+};
 
 // TEXT-ONLY RECRUITMENT CARD
 
@@ -495,9 +609,7 @@ const home = () => {
       </div>
 
       <div class="tiles">
-        ${research.slice(0, 3).map((x, i) =>
-          card(x, i, "images/research-placeholder.jpg")
-        ).join("")}
+        ${research.slice(0, 3).map(researchCard).join("")}
       </div>
 
       <a class="under" href="${BASE}research.html">
@@ -627,12 +739,12 @@ const pages = {
     <section class="section">
 
       <div class="tiles">
-        ${research.map((x, i) =>
-          card(x, i, "images/research-placeholder.jpg")
-        ).join("")}
+        ${research.map(researchCard).join("")}
       </div>
 
     </section>
+
+    ${research.map(researchDetail).join("")}
   `,
 
 
@@ -719,7 +831,7 @@ people: () => {
 
         <h4>${esc(p.role || "")}</h4>
 
-        <p>${esc(p.bio || "")}</p>
+        ${paragraphs(p.bio)}
 
         <div class="profile-links">
 
@@ -734,6 +846,13 @@ people: () => {
             <a href="${esc(p.scholarUrl)}"
                target="_blank" rel="noopener">
               Google Scholar ↗
+            </a>
+          ` : ""}
+
+          ${p.orcid ? `
+            <a href="${esc(p.orcid)}"
+               target="_blank" rel="noopener">
+              ORCID ↗
             </a>
           ` : ""}
 
@@ -837,10 +956,11 @@ people: () => {
 
     <section class="section">
 
-      <div class="tiles">
-        ${news.map((x, i) =>
-          card(x, i, "images/news-placeholder.jpg")
-        ).join("")}
+      <div class="news-list">
+        ${[...news]
+          .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+          .map(newsItem)
+          .join("")}
       </div>
 
     </section>

@@ -1308,3 +1308,142 @@ footer {
 .copyright {
     border-top-color: rgba(255, 255, 255, .14);
 }
+
+/* =========================================
+   RESEARCH THEME DETAIL SECTIONS
+========================================= */
+
+.theme-detail {
+    scroll-margin-top: 20px;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 6%;
+    align-items: start;
+}
+
+.theme-image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #d7ddda;
+}
+
+.theme-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.theme-copy h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: var(--navy);
+}
+
+.theme-copy .theme-summary {
+    margin: 0 0 22px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.theme-copy p {
+    color: #45505e;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.theme-copy h3 {
+    margin: 30px 0 12px;
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--navy);
+}
+
+.theme-list,
+.theme-pubs {
+    margin: 0;
+    padding-left: 20px;
+    color: #45505e;
+    line-height: 1.75;
+}
+
+.theme-pubs li {
+    margin-bottom: 12px;
+}
+
+.theme-pubs a {
+    color: var(--navy);
+    border-bottom: 1px solid rgba(0, 38, 81, .3);
+}
+
+.theme-pubs a:hover {
+    border-bottom-color: var(--navy);
+}
+
+.theme-pubs span {
+    display: block;
+    font-size: 13px;
+    color: #6b7584;
+}
+
+@media (max-width: 860px) {
+    .theme-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+/* =========================================
+   NEWS LIST
+========================================= */
+
+.news-list {
+    max-width: 900px;
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 30px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+}
+
+.news-item:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.news-item time {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 700;
+    padding-top: 3px;
+}
+
+.news-item h3 {
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--navy);
+}
+
+.news-item p {
+    margin: 10px 0 0;
+    color: #45505e;
+    line-height: 1.75;
+}
+
+.news-item .under {
+    margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+    .news-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}

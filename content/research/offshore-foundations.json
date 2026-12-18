@@ -4,5 +4,11 @@
   "number": "03",
   "summary": "Geotechnical solutions for marine and renewable infrastructure",
   "image": "images/offshore.jpg",
-  "order": 3
+  "order": 3,
+  "overview": "Offshore wind turbines are supported by large foundations, such as monopiles, that must resist combined cyclic loading from wind and waves as well as earthquakes in seismically active regions. Predicting how the surrounding seabed soil responds to these loads is central to safe and economical design.\n\nWe are working towards geotechnical resilience frameworks for offshore wind foundations under coupled seismic and environmental loading. Current student work examines principal stress rotation in the soil surrounding offshore monopiles.",
+  "questions": [
+    "How do combined wind, wave and seismic loads affect the response of monopile foundations?",
+    "How does principal stress rotation in seabed soils influence foundation behaviour?"
+  ],
+  "relatedPublications": []
 }

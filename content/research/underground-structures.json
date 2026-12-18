@@ -4,5 +4,21 @@
   "number": "01",
   "summary": "Analysis and design of tunnels and underground infrastructure",
   "image": "images/tunnel-poster.jpg",
-  "order": 1
+  "order": 1,
+  "overview": "Tunnels, metro lines and other underground structures must remain stable during earthquakes, yet the seismic forces acting on them depend on how waves travel through the surrounding ground. Our work develops analytical and numerical methods to estimate the support pressure needed to keep tunnels stable under seismic loading, accounting for realistic wave propagation, soil strength anisotropy and surcharge.\n\nWe have studied circular, square and rectangular tunnels, piggyback twin tunnels, and the role of both shear and primary (compressional) waves, with the aim of giving designers clear guidance on when these effects matter.",
+  "questions": [
+    "How much support pressure does a tunnel need to remain stable during an earthquake?",
+    "When must the vertical (primary-wave) component of shaking be included in tunnel design?",
+    "How do tunnel shape, twin-tunnel layout and soil anisotropy change seismic stability?"
+  ],
+  "relatedPublications": [
+    "publication-placeholder-2",
+    "publication-placeholder-3",
+    "publication-placeholder-4",
+    "publication-placeholder-6",
+    "publication-placeholder-7",
+    "publication-placeholder-8",
+    "publication-placeholder-9",
+    "publication-placeholder-91"
+  ]
 }

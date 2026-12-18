@@ -4,5 +4,13 @@
   "number": "05",
   "summary": "Modelling geomaterial behaviour across complex loading conditions",
   "image": "images/soilmodels1.png",
-  "order": 5
+  "order": 5,
+  "overview": "Reliable predictions of ground behaviour depend on constitutive models that capture how soils deform and fail. Real soils are often anisotropic, and under complex loading the principal stress directions rotate, which simple models do not represent.\n\nWe are interested in incorporating features such as strength anisotropy and principal stress rotation into the analysis of geotechnical structures, and in evaluating their influence on design outcomes.",
+  "questions": [
+    "How does strength anisotropy affect the stability of geotechnical structures?",
+    "How can principal stress rotation be represented in practical analyses?"
+  ],
+  "relatedPublications": [
+    "publication-placeholder-8"
+  ]
 }

@@ -42,6 +42,8 @@ content:
       - { name: bio, label: Short biography, type: text }
       - { name: photo, label: Profile photo, type: string }
       - { name: email, label: Email, type: string }
+      - { name: scholarUrl, label: Google Scholar URL, type: string }
+      - { name: orcid, label: ORCID URL, type: string }
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: order, label: Display order, type: number }
 
@@ -57,6 +59,9 @@ content:
       - { name: summary, label: Summary, type: text }
       - { name: image, label: Image, type: string }
       - { name: order, label: Display order, type: number }
+      - { name: overview, label: Overview (blank line between paragraphs), type: text }
+      - { name: questions, label: Key questions, type: string, list: true }
+      - { name: relatedPublications, label: Related publication slugs, type: string, list: true }
 
   - name: projects
     label: Projects

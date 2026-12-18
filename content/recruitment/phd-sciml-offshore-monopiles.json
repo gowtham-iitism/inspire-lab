@@ -1,0 +1,23 @@
+{
+  "title": "SciML-based Soil-Structure Interaction Modelling of Offshore Monopiles",
+  "slug": "phd-sciml-offshore-monopiles",
+  "category": "PhD position",
+  "status": "Open until filled",
+  "featured": true,
+  "partners": "IIT (ISM) Dhanbad and University of Nottingham, UK",
+  "summary": "Monopiles support more than 80% of the world's offshore wind turbines. Predicting how they respond to complex loading and soil conditions, as well as long-term cyclic loading, remains a major design challenge, and classical multi-spring soil-structure interaction models may be insufficient for such conditions.\n\nThis doctoral research aims to use scientific machine learning (SciML) principles to develop history- and path-dependent, PISA-like multi-spring models for offshore monopiles under extreme loading conditions.",
+  "supervisors": [
+    "Dr Gowtham G, Department of Civil Engineering, IIT (ISM) Dhanbad (main supervisor)",
+    "Dr Anil Kumar, Department of Applied Geophysics, IIT (ISM) Dhanbad (joint supervisor, internal)",
+    "Dr Luke J. Prendergast, Department of Civil Engineering, University of Nottingham, UK (joint supervisor, external)"
+  ],
+  "howToApply": "Send your CV, a motivation letter and your academic transcripts to Dr Gowtham G at gowtham@iitism.ac.in, with the subject line \"PhD application: SciML-Offshore foundations\".",
+  "applyEmail": "gowtham@iitism.ac.in",
+  "applySubject": "PhD application: SciML-Offshore foundations",
+  "eligibility": "M.Tech./M.E. in Geotechnical or Civil Engineering. Experience in numerical modelling is necessary; familiarity with MATLAB, Python or machine-learning libraries is desirable. Candidates must also meet the requirements for PhD admission at IIT (ISM) Dhanbad.",
+  "funding": "Institute Assistantship of Rs. 37,000 per month for the first two years and Rs. 42,000 per month from the third to the fifth year. The student will have access to field data and high-performance computing facilities, and the opportunity for a short-term visit to the University of Nottingham, UK (subject to availability of funds).",
+  "deadline": "Open until filled",
+  "posterUrl": "docs/phd-sciml-offshore-monopiles.pdf",
+  "applicationUrl": "https://admissions.iitism.ac.in/phd/index.php/admission",
+  "order": 0
+}

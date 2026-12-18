@@ -275,11 +275,15 @@ const newsItem = (x) => `
     <div>
       <h3>${esc(x.title || "")}</h3>
       <p>${esc(x.summary || "")}</p>
-      ${x.link ? `
+      ${x.link ? (/^https?:/i.test(x.link) ? `
         <a class="under" href="${esc(x.link)}" target="_blank" rel="noopener">
-          Read the paper ↗
+          ${esc(x.linkLabel || "Read the paper")} ↗
         </a>
-      ` : ""}
+      ` : `
+        <a class="under" href="${esc(BASE + x.link.replace(/^\/+/, ""))}">
+          ${esc(x.linkLabel || "View details")}
+        </a>
+      `) : ""}
     </div>
   </article>
 `;
@@ -397,6 +401,84 @@ const recruitmentCard = (item) => `
   </article>
 `;
 
+
+// FEATURED (FUNDED) POSITION — full-width block on the Recruitment page
+const featuredPosition = (item) => {
+  const mail = item.applyEmail
+    ? `mailto:${item.applyEmail}?subject=${encodeURIComponent(item.applySubject || "")}`
+    : "";
+
+  return `
+    <article class="featured-position" id="${esc(item.slug || "")}">
+
+      <div class="recruitment-card-top">
+        <span class="recruitment-label">${esc(item.category || "PhD position")}</span>
+        <span class="recruitment-status">${esc(item.status || "Open")}</span>
+      </div>
+
+      <h2>${esc(item.title || "")}</h2>
+
+      ${item.partners ? `<p class="fp-partners">${esc(item.partners)}</p>` : ""}
+
+      <div class="fp-grid">
+
+        <div class="fp-main">
+          <h3>The project</h3>
+          ${paragraphs(item.summary)}
+
+          ${item.eligibility ? `
+            <h3>Eligibility</h3>
+            ${paragraphs(item.eligibility)}
+          ` : ""}
+
+          ${item.funding ? `
+            <h3>Funding</h3>
+            ${paragraphs(item.funding)}
+          ` : ""}
+        </div>
+
+        <aside class="fp-side">
+
+          ${(item.supervisors || []).length ? `
+            <h3>Supervisory panel</h3>
+            <ul>
+              ${item.supervisors.map((s) => `<li>${esc(s)}</li>`).join("")}
+            </ul>
+          ` : ""}
+
+          ${item.howToApply ? `
+            <h3>How to apply</h3>
+            ${paragraphs(item.howToApply)}
+          ` : ""}
+
+          ${item.deadline ? `
+            <div class="recruitment-detail">
+              <b>Deadline</b>
+              <span>${esc(item.deadline)}</span>
+            </div>
+          ` : ""}
+
+          <div class="fp-actions">
+            ${mail ? `<a class="primary" href="${esc(mail)}">Email to apply</a>` : ""}
+            ${item.posterUrl ? `
+              <a class="under" href="${esc(asset(item.posterUrl))}" target="_blank" rel="noopener">
+                Download poster (PDF)
+              </a>
+            ` : ""}
+            ${item.applicationUrl ? `
+              <a class="under" href="${esc(item.applicationUrl)}" target="_blank" rel="noopener noreferrer">
+                IIT (ISM) PhD admissions ↗
+              </a>
+            ` : ""}
+          </div>
+
+        </aside>
+
+      </div>
+
+    </article>
+  `;
+};
 
 // Publication format
 const pub = (p, i) => `
@@ -1017,11 +1099,20 @@ recruitment: () => `
     ${
       recruitment.length
         ? `
-          <div class="recruitment-grid">
-            ${recruitment
-              .map(recruitmentCard)
-              .join("")}
-          </div>
+          ${recruitment
+            .filter((r) => r.featured)
+            .map(featuredPosition)
+            .join("")}
+
+          ${recruitment.some((r) => !r.featured) ? `
+            <h2 class="recruitment-subhead">General opportunities</h2>
+            <div class="recruitment-grid">
+              ${recruitment
+                .filter((r) => !r.featured)
+                .map(recruitmentCard)
+                .join("")}
+            </div>
+          ` : ""}
         `
         : `
           <p>

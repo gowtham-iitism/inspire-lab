@@ -4,6 +4,10 @@ media:
     label: Images
     input: public/images
     output: /images
+  - name: docs
+    label: Documents (PDF posters)
+    input: public/docs
+    output: /docs
 
 content:
   - name: homepage
@@ -101,7 +105,8 @@ content:
       - { name: slug, label: Slug, type: string }
       - { name: date, label: Date, type: date }
       - { name: summary, label: Summary, type: text }
-      - { name: link, label: External link, type: string }
+      - { name: link, label: Link (full URL, or a page such as recruitment.html), type: string }
+      - { name: linkLabel, label: Link text (optional), type: string }
 
   - name: recruitment
     label: Recruitment
@@ -117,3 +122,12 @@ content:
       - { name: deadline, label: Application deadline, type: string }
       - { name: applicationUrl, label: Application URL, type: string }
       - { name: order, label: Display order, type: number }
+      - { name: slug, label: Slug, type: string }
+      - { name: featured, label: Featured funded position (shown in full at top), type: boolean }
+      - { name: partners, label: Partner institutions, type: string }
+      - { name: funding, label: Funding / what we offer, type: text }
+      - { name: supervisors, label: Supervisory panel, type: string, list: true }
+      - { name: howToApply, label: How to apply, type: text }
+      - { name: applyEmail, label: Application email, type: string }
+      - { name: applySubject, label: Email subject line, type: string }
+      - { name: posterUrl, label: Poster PDF path (e.g. docs/poster.pdf), type: string }

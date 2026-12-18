@@ -5,11 +5,17 @@
 ========================================= */
 
 :root {
-    --ink: #182126;
+    /* Palette taken from the INSpIRE logo */
+    --navy: #002651;        /* logo ring and lettering */
+    --navy-deep: #001a38;   /* footer and top bar */
+    --green: #3c7413;       /* logo leaf: accents on light backgrounds */
+    --green-light: #a9d18e; /* leaf tint: accents on navy backgrounds */
+
+    --ink: #1a2433;
     --paper: #f5f5f1;
-    --accent: #b7e34a;
-    --dark: #10191d;
-    --line: rgba(24, 33, 38, .14);
+    --accent: var(--green-light);
+    --dark: var(--navy-deep);
+    --line: rgba(0, 38, 81, .14);
 
     font-family: "DM Sans", sans-serif;
     color: var(--ink);
@@ -1187,4 +1193,118 @@ footer {
   .recruitment-card {
     padding: 22px;
   }
+}
+
+
+/* =========================================
+   ACADEMIC PALETTE (navy + green from the logo)
+   Overrides the earlier dark-teal / lime colours.
+========================================= */
+
+.topline,
+footer {
+    background: var(--navy-deep);
+}
+
+.topline b {
+    color: #5d7393;
+}
+
+.topline,
+.hero-inner small,
+.eyebrow {
+    letter-spacing: .08em;
+}
+
+.header nav a.active {
+    opacity: 1;
+    color: var(--green);
+}
+
+.navbtn {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.hero,
+.page-hero,
+.dark {
+    background: var(--navy);
+}
+
+.shade {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 26, 56, .88),
+            rgba(0, 26, 56, .6) 50%,
+            rgba(0, 26, 56, .25)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 26, 56, .55),
+            transparent 45%
+        );
+}
+
+.hero h1,
+.page-hero h1,
+.split h2,
+.section-head h2,
+.pub-layout h2,
+.join h2 {
+    letter-spacing: -.025em;
+}
+
+.hero-inner small,
+.hero-inner p,
+.page-hero p,
+.statement p,
+.join p,
+.light {
+    color: #d3dceb;
+}
+
+.primary {
+    background: #fff;
+    color: var(--navy);
+}
+
+.contact-panel .primary {
+    background: var(--navy);
+    color: #fff;
+}
+
+.eyebrow {
+    color: #5d6b80;
+}
+
+.eyebrow.light {
+    color: #a3b2c7;
+}
+
+.section-head h2 em {
+    color: var(--green);
+}
+
+.join {
+    background: #0c3566;
+}
+
+.pub-list article {
+    border-top-color: rgba(255, 255, 255, .16);
+}
+
+.outline {
+    border-color: rgba(255, 255, 255, .5);
+}
+
+.footer-grid p,
+.footer-grid b,
+.copyright {
+    color: #a3b2c7;
+}
+
+.copyright {
+    border-top-color: rgba(255, 255, 255, .14);
 }

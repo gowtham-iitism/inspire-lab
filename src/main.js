@@ -187,7 +187,7 @@ const footer = `
 
     <div class="copyright">
       © ${new Date().getFullYear()} INSpIRE Lab · IIT (ISM) Dhanbad
-      <a href="${BASE}index.html">Home ↑</a>
+      <a href="#">Back to top ↑</a>
     </div>
 
   </footer>
@@ -422,7 +422,7 @@ const home = () => {
       <div class="hero-inner">
 
         <small>
-          GEOTECHNICAL INFRASTRUCTURE · RESEARCH · INNOVATION
+          DEPARTMENT OF CIVIL ENGINEERING · IIT (ISM) DHANBAD
         </small>
 
         <h1>
@@ -436,14 +436,9 @@ const home = () => {
         <p>${esc(homepage.tagline || "")}</p>
 
         <a class="primary" href="${BASE}research.html">
-          Explore our research ↗
+          Our research
         </a>
 
-      </div>
-
-      <div class="hero-foot">
-        RESEARCH THAT MOVES INFRASTRUCTURE FORWARD
-        <span>SCROLL TO EXPLORE ↓</span>
       </div>
 
     </section>
@@ -453,7 +448,7 @@ const home = () => {
 
     <section class="section">
 
-      <div class="eyebrow">WHO WE ARE</div>
+      <div class="eyebrow">ABOUT THE LAB</div>
 
       <div class="split">
 
@@ -471,7 +466,7 @@ const home = () => {
           </p>
 
           <a class="under" href="${BASE}about.html">
-            Discover the lab ↗
+            More about the lab
           </a>
 
         </div>
@@ -488,8 +483,8 @@ const home = () => {
       <div class="section-head">
 
         <div>
-          <div class="eyebrow">WHAT WE EXPLORE</div>
-          <h2>Research <em>highlights.</em></h2>
+          <div class="eyebrow">RESEARCH</div>
+          <h2>Research <em>areas</em></h2>
         </div>
 
         <p>
@@ -506,7 +501,7 @@ const home = () => {
       </div>
 
       <a class="under" href="${BASE}research.html">
-        View all research areas ↗
+        All research areas
       </a>
 
     </section>
@@ -548,22 +543,21 @@ const home = () => {
 
       <div>
 
-        <div class="eyebrow light">BE PART OF THE JOURNEY</div>
+        <div class="eyebrow light">JOIN THE LAB</div>
 
         <h2>
-          Good questions build
-          <br>
-          <em>better futures.</em>
+          PhD and MTech <em>positions</em>
         </h2>
 
         <p>
-          Interested in research, collaboration or joining the group?
+          We welcome enquiries from prospective students and
+          research collaborators.
         </p>
 
       </div>
 
-      <a class="primary" href="${BASE}contact.html">
-        Connect with us ↗
+      <a class="primary" href="${BASE}recruitment.html">
+        Open positions
       </a>
 
     </section>
@@ -581,8 +575,8 @@ const pages = {
   // ABOUT PAGE
   about: () => `
     ${intro(
-      "ABOUT INSPIRE",
-      "Building knowledge.<br><em>Strengthening the future.</em>",
+      "ABOUT",
+      "About the <em>lab</em>",
       esc(homepage.aboutText || "")
     )}
 
@@ -591,7 +585,7 @@ const pages = {
       <div class="split">
 
         <h2>
-          Integrated solutions for resilient infrastructure.
+          Our approach
         </h2>
 
         <div>
@@ -611,7 +605,7 @@ const pages = {
           </ul>
 
           <a class="under" href="${BASE}research.html">
-            Explore our research ↗
+            Research areas in detail
           </a>
 
         </div>
@@ -625,8 +619,8 @@ const pages = {
   // RESEARCH PAGE
   research: () => `
     ${intro(
-      "WHAT WE EXPLORE",
-      "Research <em>frontiers.</em>",
+      "RESEARCH",
+      "Research <em>areas</em>",
       "Research themes across geomaterials, underground systems and resilient infrastructure."
     )}
 
@@ -645,9 +639,9 @@ const pages = {
   // PROJECTS PAGE
   projects: () => `
     ${intro(
-      "WORK IN ACTION",
-      "Featured <em>projects.</em>",
-      "Research with practical relevance and measurable impact."
+      "PROJECTS",
+      "Research <em>projects</em>",
+      "Current and completed research projects of the group."
     )}
 
      <section class="section">
@@ -665,9 +659,9 @@ const pages = {
   // PUBLICATIONS PAGE
   publications: () => `
     ${intro(
-      "KNOWLEDGE & DISCOVERY",
-      "Ideas that <em>move us forward.</em>",
-      "Publications and scholarly contributions from INSpIRE."
+      "PUBLICATIONS",
+      "Journal <em>publications</em>",
+      "Peer-reviewed journal articles by members of the group. For a complete and up-to-date list, see Google Scholar."
     )}
 
     <section class="section dark">
@@ -745,7 +739,7 @@ people: () => {
 
           ${p.email ? `
             <a href="mailto:${esc(p.email)}">
-              Email ↗
+              Email
             </a>
           ` : ""}
 
@@ -797,9 +791,9 @@ people: () => {
   return `
 
     ${intro(
-      "THE PEOPLE BEHIND THE RESEARCH",
-      "Meet the <em>INSpIRE Team.</em>",
-      "A collaborative group of researchers and students working towards sustainable and resilient geotechnical infrastructure."
+      "PEOPLE",
+      "Our <em>team</em>",
+      "Faculty, doctoral researchers and postgraduate students of INSpIRE Lab."
     )}
 
     <!-- LAB LEAD -->
@@ -836,8 +830,8 @@ people: () => {
   // NEWS PAGE
   news: () => `
     ${intro(
-      "LATEST UPDATES",
-      "INSpIRE <em>news.</em>",
+      "NEWS",
+      "Lab <em>news</em>",
       "Announcements, awards, events and updates from the lab."
     )}
 
@@ -856,16 +850,16 @@ people: () => {
   // CONTACT PAGE
   contact: () => `
     ${intro(
-      "GET IN TOUCH",
-      "Start a <em>conversation.</em>",
-      "Interested in research, collaboration or joining the group? We'd love to hear from you."
+      "CONTACT",
+      "Contact <em>us</em>",
+      "For research collaboration, student enquiries or other questions, please email the lab lead."
     )}
 
     <section class="section">
 
       <div class="contact-panel">
 
-        <h2>Connect with INSpIRE Lab</h2>
+        <h2>INSpIRE Lab</h2>
 
         <p>
           New Academic Complex #325<br>
@@ -879,7 +873,7 @@ people: () => {
             class="primary"
             href="mailto:${esc(homepage.contactEmail)}"
           >
-            ${esc(homepage.contactEmail)} ↗
+            ${esc(homepage.contactEmail)}
           </a>
         ` : ""}
 
@@ -893,9 +887,9 @@ people: () => {
 
 recruitment: () => `
   ${intro(
-    "JOIN OUR RESEARCH TEAM",
-    "Research <em>opportunities.</em>",
-    "Explore opportunities to work with INSpIRE Lab at IIT (ISM) Dhanbad."
+    "JOIN THE LAB",
+    "Open <em>positions</em>",
+    "PhD and MTech research opportunities at INSpIRE Lab, IIT (ISM) Dhanbad."
   )}
 
   <section class="section">

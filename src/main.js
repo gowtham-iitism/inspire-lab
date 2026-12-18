@@ -383,7 +383,13 @@ const home = () => {
     ? asset(homepage.heroPoster)
     : "";
 
-  const video = homepage.heroVideo || "";
+  // Play the background video only on wider screens and when the
+  // visitor has not asked for reduced motion; otherwise show the poster.
+  const allowVideo = window.matchMedia(
+    "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+  ).matches;
+
+  const video = allowVideo ? homepage.heroVideo || "" : "";
 
   return `
 

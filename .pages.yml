@@ -51,6 +51,20 @@ content:
       - { name: linkedin, label: LinkedIn URL, type: string }
       - { name: order, label: Display order, type: number }
 
+  - name: collaborators
+    label: Collaborators
+    type: collection
+    path: content/collaborators
+    filename: "{slug}.json"
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: slug, label: Slug, type: string }
+      - { name: department, label: Department, type: string }
+      - { name: institution, label: University / institution, type: string }
+      - { name: logo, label: Institution logo (e.g. images/logos/name.svg), type: string }
+      - { name: website, label: Website or profile URL, type: string }
+      - { name: order, label: Display order, type: number }
+
   - name: research
     label: Research themes
     type: collection

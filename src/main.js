@@ -12,7 +12,7 @@ const page = document.body.dataset.page || "home";
 
 // Load all content JSON files
 const files = import.meta.glob(
-  "../content/{research,projects,publications,team,news,recruitment}/*.json",
+  "../content/{research,projects,publications,team,collaborators,news,recruitment}/*.json",
   {
     eager: true,
     import: "default",
@@ -33,6 +33,7 @@ const research = get("research");
 const projects = get("projects");
 const publications = get("publications");
 const team = get("team");
+const collaborators = get("collaborators");
 const news = get("news");
 const recruitment = get("recruitment");
 
@@ -556,6 +557,30 @@ const person = (p) => `
   </article>
 `;
 
+// Collaborator card: institution logo, name, department, institution
+const collaboratorCard = (c) => `
+  <article class="collaborator">
+
+    <div class="collab-logo">
+      ${c.logo
+        ? `<img src="${esc(asset(c.logo))}" alt="${esc(c.institution || "")} logo" loading="lazy">`
+        : `<span class="photo-initials" aria-hidden="true">${esc(initials(c.institution))}</span>`}
+    </div>
+
+    <div class="collab-text">
+      <h3>${esc(c.name || "")}</h3>
+      <p class="collab-dept">${esc(c.department || "")}</p>
+      <p class="collab-inst">${esc(c.institution || "")}</p>
+      ${c.website ? `
+        <a class="under" href="${esc(c.website)}" target="_blank" rel="noopener">
+          Profile ↗
+        </a>
+      ` : ""}
+    </div>
+
+  </article>
+`;
+
 // Internal page introduction
 const intro = (eyebrow, title, desc = "") => `
   <section class="page-hero">
@@ -730,6 +755,43 @@ const home = () => {
 
     </section>
     -->
+
+    <!-- COLLABORATORS (short version; full list on the People page) -->
+
+    ${collaborators.length ? `
+      <section class="section home-collab">
+
+        <div class="section-head">
+
+          <div>
+            <div class="eyebrow">COLLABORATORS</div>
+            <h2>Research <em>collaborators</em></h2>
+          </div>
+
+          <p>
+            Joint research with colleagues in India and the UK.
+          </p>
+
+        </div>
+
+        <ul class="home-collab-list">
+          ${collaborators.map((c) => `
+            <li>
+              ${c.logo ? `<img src="${esc(asset(c.logo))}" alt="" loading="lazy">` : ""}
+              <span>
+                <strong>${esc(c.name || "")}</strong>
+                <small>${esc(c.institution || "")}</small>
+              </span>
+            </li>
+          `).join("")}
+        </ul>
+
+        <a class="under" href="${BASE}people.html#collaborators">
+          Meet our collaborators
+        </a>
+
+      </section>
+    ` : ""}
 
     <!-- CONTACT BANNER -->
 
@@ -1025,6 +1087,28 @@ people: () => {
       postgraduateStudents
     )}
 
+    <!-- COLLABORATORS -->
+
+    ${collaborators.length ? `
+      <section class="section people-directory" id="collaborators">
+
+        <div class="section-head">
+
+          <div>
+            <div class="eyebrow">COLLABORATORS</div>
+            <h2>Research Collaborators</h2>
+            <p>Researchers at IIT (ISM) Dhanbad and partner universities whom we work with.</p>
+          </div>
+
+        </div>
+
+        <div class="collab-grid">
+          ${collaborators.map(collaboratorCard).join("")}
+        </div>
+
+      </section>
+    ` : ""}
+
   `;
 },
 
@@ -1136,6 +1220,13 @@ document.querySelector("#app").innerHTML =
   header +
   (pages[page] || home)() +
   footer;
+
+// The page is drawn after load, so jump to a #section link ourselves
+// (for example people.html#collaborators or research.html#theme).
+if (location.hash) {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
+}
 
 
 // ==================================================

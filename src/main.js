@@ -348,6 +348,14 @@ const researchDetail = (x, i) => {
             </ul>
           ` : ""}
 
+          ${x.toolUrl ? `
+            <h3>Interactive tool</h3>
+            ${paragraphs(x.toolText)}
+            <a class="under" href="${esc(x.toolUrl)}" target="_blank" rel="noopener">
+              ${esc(x.toolLabel || "Open the tool")} ↗
+            </a>
+          ` : ""}
+
         </div>
 
       </div>

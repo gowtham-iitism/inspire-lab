@@ -12,5 +12,8 @@
   ],
   "relatedPublications": [
     "publication-placeholder-8"
-  ]
+  ],
+  "toolText": "Our free, open-source teaching app lets you run laboratory tests on 13 soil models, from Mohr–Coulomb to SANISAND and PM4Sand, and watch the stress point move in 3D stress space. It opens in your browser, with nothing to install.",
+  "toolUrl": "https://soil-constitutive-models-iitism.streamlit.app/",
+  "toolLabel": "Open the soil model app"
 }

@@ -80,6 +80,9 @@ content:
       - { name: overview, label: Overview (blank line between paragraphs), type: text }
       - { name: questions, label: Key questions, type: string, list: true }
       - { name: relatedPublications, label: Related publication slugs, type: string, list: true }
+      - { name: toolText, label: Interactive tool description (optional), type: text }
+      - { name: toolUrl, label: Interactive tool URL (optional), type: string }
+      - { name: toolLabel, label: Interactive tool link text (optional), type: string }
 
   - name: projects
     label: Projects

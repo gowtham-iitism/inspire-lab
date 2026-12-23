@@ -1,0 +1,8 @@
+{
+  "title": "Soil Model Lab: a free app for learning soil constitutive models",
+  "slug": "2026-12-soil-model-lab",
+  "date": "2026-12-23",
+  "summary": "We have released Soil Model Lab, an open-source teaching app that runs in your browser. Students can run laboratory tests on 13 soil models, from Mohr–Coulomb to SANISAND and PM4Sand, and watch the stress point move through 3D stress space. The source code is available on GitHub.",
+  "link": "resources.html#soil-model-lab",
+  "linkLabel": "About the app"
+}

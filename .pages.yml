@@ -80,9 +80,6 @@ content:
       - { name: overview, label: Overview (blank line between paragraphs), type: text }
       - { name: questions, label: Key questions, type: string, list: true }
       - { name: relatedPublications, label: Related publication slugs, type: string, list: true }
-      - { name: toolText, label: Interactive tool description (optional), type: text }
-      - { name: toolUrl, label: Interactive tool URL (optional), type: string }
-      - { name: toolLabel, label: Interactive tool link text (optional), type: string }
 
   - name: projects
     label: Projects
@@ -111,6 +108,28 @@ content:
       - { name: year, label: Year, type: number }
       - { name: doi, label: DOI or URL, type: string }
       - { name: featured, label: Featured publication, type: boolean }
+
+  - name: resources
+    label: Resources
+    type: collection
+    path: content/resources
+    filename: "{slug}.json"
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: slug, label: Slug, type: string }
+      - { name: category, label: "Category, such as Interactive teaching app", type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: image, label: Image, type: string }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: summary, label: Short summary (Home page), type: text }
+      - { name: description, label: Description (blank line between paragraphs), type: text }
+      - { name: features, label: What it offers, type: string, list: true }
+      - { name: note, label: Note (optional), type: text }
+      - { name: appUrl, label: App or resource URL, type: string }
+      - { name: appLabel, label: App button text, type: string }
+      - { name: sourceUrl, label: Source code URL (optional), type: string }
+      - { name: sourceLabel, label: Source code link text, type: string }
+      - { name: order, label: Display order (1 is shown on the Home page), type: number }
 
   - name: news
     label: News

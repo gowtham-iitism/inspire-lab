@@ -13,6 +13,7 @@ export default defineConfig({
         projects: resolve(__dirname, "projects.html"),
         publications: resolve(__dirname, "publications.html"),
         people: resolve(__dirname, "people.html"),
+        resources: resolve(__dirname, "resources.html"),
         news: resolve(__dirname, "news.html"),
         contact: resolve(__dirname, "contact.html"),
         recruitment: resolve(__dirname, "recruitment.html"),

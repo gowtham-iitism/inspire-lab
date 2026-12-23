@@ -12,7 +12,7 @@ const page = document.body.dataset.page || "home";
 
 // Load all content JSON files
 const files = import.meta.glob(
-  "../content/{research,projects,publications,team,collaborators,news,recruitment}/*.json",
+  "../content/{research,projects,publications,team,collaborators,resources,news,recruitment}/*.json",
   {
     eager: true,
     import: "default",
@@ -34,6 +34,7 @@ const projects = get("projects");
 const publications = get("publications");
 const team = get("team");
 const collaborators = get("collaborators");
+const resources = get("resources");
 const news = get("news");
 const recruitment = get("recruitment");
 
@@ -70,6 +71,7 @@ const nav = [
   ["Research", "research.html", "research"],
   // ["Projects", "projects.html", "projects"],
   ["Publications", "publications.html", "publications"],
+  ["Resources", "resources.html", "resources"],
   ["News", "news.html", "news"],
 
   ...(homepage.recruitmentEnabled
@@ -150,7 +152,7 @@ const footer = `
       <div>
         <b>EXPLORE</b>
 
-        ${nav.slice(1, 7).map(([name, href]) => `
+        ${nav.slice(1, -1).map(([name, href]) => `
           <a href="${BASE}${href}">${name}</a>
         `).join("")}
       </div>
@@ -348,20 +350,71 @@ const researchDetail = (x, i) => {
             </ul>
           ` : ""}
 
-          ${x.toolUrl ? `
-            <h3>Interactive tool</h3>
-            ${paragraphs(x.toolText)}
-            <a class="under" href="${esc(x.toolUrl)}" target="_blank" rel="noopener">
-              ${esc(x.toolLabel || "Open the tool")} ↗
-            </a>
-          ` : ""}
-
         </div>
 
       </div>
     </section>
   `;
 };
+
+// App and source code links of a resource
+const resourceLinks = (x) => `
+  <div class="resource-links">
+    ${x.appUrl ? `
+      <a class="primary" href="${esc(x.appUrl)}" target="_blank" rel="noopener">
+        ${esc(x.appLabel || "Open")} ↗
+      </a>
+    ` : ""}
+    ${x.sourceUrl ? `
+      <a class="under" href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">
+        ${esc(x.sourceLabel || "Source code")} ↗
+      </a>
+    ` : ""}
+  </div>
+`;
+
+const resourceImage = (x) => x.image ? `
+  <div class="resource-image">
+    <img src="${esc(asset(x.image))}" alt="${esc(x.imageAlt || x.title || "")}" loading="lazy">
+  </div>
+` : "";
+
+// Detailed resource section (Resources page)
+const resourceDetail = (x, i) => `
+  <section
+    class="section theme-detail ${i % 2 ? "tinted" : ""}"
+    id="${esc(x.slug)}"
+  >
+    <div class="theme-grid">
+
+      ${resourceImage(x)}
+
+      <div class="theme-copy">
+
+        <span class="num">${esc(x.category || "")}</span>
+
+        <h2>${esc(x.title || "")}</h2>
+
+        <p class="theme-summary">${esc(x.tagline || "")}</p>
+
+        ${paragraphs(x.description || x.summary)}
+
+        ${resourceLinks(x)}
+
+        ${(x.features || []).length ? `
+          <h3>What it offers</h3>
+          <ul class="theme-list">
+            ${x.features.map((f) => `<li>${esc(f)}</li>`).join("")}
+          </ul>
+        ` : ""}
+
+        ${x.note ? `<p class="resource-note">${esc(x.note)}</p>` : ""}
+
+      </div>
+
+    </div>
+  </section>
+`;
 
 // TEXT-ONLY RECRUITMENT CARD
 
@@ -764,6 +817,31 @@ const home = () => {
     </section>
     -->
 
+    <!-- RESOURCES (first entry; full list on the Resources page) -->
+
+    ${resources.slice(0, 1).map((x) => `
+      <section class="section">
+
+        <div class="eyebrow">RESOURCES</div>
+
+        <div class="split home-resource">
+
+          <div>
+            <h2>${esc(x.title || "")}</h2>
+            <p class="lead">${esc(x.summary || "")}</p>
+            ${resourceLinks(x)}
+            <a class="under" href="${BASE}resources.html">
+              More about our resources
+            </a>
+          </div>
+
+          ${resourceImage(x)}
+
+        </div>
+
+      </section>
+    `).join("")}
+
     <!-- COLLABORATORS (short version; full list on the People page) -->
 
     ${collaborators.length ? `
@@ -1119,6 +1197,18 @@ people: () => {
 
   `;
 },
+
+  // RESOURCES PAGE
+  resources: () => `
+    ${intro(
+      "RESOURCES",
+      "Teaching <em>resources</em>",
+      "Free apps and open-source tools from the lab for students, teachers and researchers."
+    )}
+
+    ${resources.map(resourceDetail).join("")}
+  `,
+
 
   // NEWS PAGE
   news: () => `

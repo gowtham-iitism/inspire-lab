@@ -5,10 +5,10 @@
   "tagline": "See how constitutive models of soils behave",
   "image": "images/soil-model-lab.jpg",
   "imageAlt": "Soil Model Lab showing a drained triaxial test on Modified Cam Clay in 3D stress space, with the stress path, stress–strain, volume change and compression plots",
-  "summary": "A free, open-source app for learning how constitutive models of soils work. Run laboratory tests on 13 models and watch the stress point move through 3D stress space.",
+  "summary": "A free, open-source app for learning how constitutive models of soils work. Run laboratory tests on 18 models and watch the stress point move through 3D stress space.",
   "description": "Soil Model Lab was built as a teaching aid for constitutive modelling of soils. Choose a model and a laboratory test, then watch the stress point move through stress, strain and state space while the yield, bounding and critical state surfaces move with it.\n\nIt runs in your browser, with nothing to install. The source code is on GitHub under the MIT licence, so you are free to use and adapt it.",
   "features": [
-    "13 models: Tresca, Mohr–Coulomb, Drucker–Prager, Matsuoka–Nakai, Lade–Duncan, Modified Cam Clay, NorSand, Hardening Soil, HS-Small, SANISAND, SANISAND-MSf, PM4Sand and PM4Silt",
+    "18 models: Tresca, Mohr–Coulomb, Drucker–Prager, Matsuoka–Nakai, Lade–Duncan, Modified Cam Clay, NorSand, Hardening Soil, HS-Small, SANISAND, SANISAND-MSf, PM4Sand, PM4Sand3D, PM4Silt and hypoplasticity (basic, IGS, ISA and GIS)",
     "Triaxial, plane strain, simple shear, true triaxial, isotropic and oedometer tests",
     "Monotonic and cyclic loading, drained or undrained",
     "Side-by-side comparison of up to three models or parameter sets",
